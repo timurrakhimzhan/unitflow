@@ -195,7 +195,9 @@ const SelfLeasedTypeId = Symbol.for("@unitflow/react/SelfLeasedView");
 /** True for a `View.make(Model, render, options)` result — the self-leasing
  * overload, `options` (even `{}`) included at the call site. */
 export const isSelfLeasedView = (value: unknown): boolean =>
-  typeof value === "object" && value !== null && SelfLeasedTypeId in value;
+  // a view is a function component carrying the mark, so "object" alone never matched one
+  (typeof value === "function" || (typeof value === "object" && value !== null)) &&
+  SelfLeasedTypeId in value;
 
 export function makeView<M extends Model.Viewable, P extends object = Record<never, never>>(
   model: M,

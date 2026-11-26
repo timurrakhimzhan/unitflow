@@ -3,7 +3,7 @@ import * as Effect from "effect/Effect";
 import * as React from "react";
 import * as Stream from "effect/Stream";
 import { Event, Model, Registry, Store } from "../src/index.js";
-import { View } from "../src/index.js";
+import { isSelfLeasedView, View } from "../src/index.js";
 
 class CounterModel extends Model.Service<CounterModel>()(
   "/test/view-test/CounterModel",
@@ -165,5 +165,16 @@ describe("View.make", () => {
     // @ts-expect-error a model without a ui section is not Viewable
     const HeadlessView = View.make(HeadlessModel, () => null);
     assert.isDefined(HeadlessView);
+  });
+  it("tells a self-leasing view from a unit-bound one by the value alone", () => {
+    class KeyedModel extends Model.Service<KeyedModel>()("/test/view-test/KeyedModel")<string>()({
+      make: () => Effect.succeed({ inputs: {}, outputs: {}, ui: {} }),
+    }) {}
+
+    // What a consumer walking a tree of views (the router's routes map) asks before deciding whether to
+    // lease the model itself. A view is a function, not an object.
+    assert.isTrue(isSelfLeasedView(View.make(KeyedModel, () => null, {})));
+    assert.isFalse(isSelfLeasedView(View.make(CounterModel, () => null)));
+    assert.isFalse(isSelfLeasedView(() => null));
   });
 });

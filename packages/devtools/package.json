@@ -1,6 +1,6 @@
 {
   "name": "@unitflow/devtools",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "type": "module",
   "description": "Unitflow runtime inspector bridge and MCP server for agent-driven debugging.",
   "license": "MIT",
@@ -48,14 +48,14 @@
     "ws": "^8.18.0"
   },
   "devDependencies": {
-    "@effect/vitest": "4.0.0-rc.115",
+    "@effect/vitest": "4.1.6",
     "@types/node": "^24.0.0",
     "@types/ws": "^8.5.13",
-    "effect": "4.0.0-rc.115",
+    "effect": "4.1.6",
     "typescript": "6.0.3",
     "vitest": "5.0.1"
   },
   "peerDependencies": {
-    "effect": ">=4.0.0-rc.115 <5.0.0"
+    "effect": ">=4.1.6 <5.0.0"
   }
 }

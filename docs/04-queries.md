@@ -57,7 +57,7 @@ const products = yield* Query.makeInfinite({
 ```
 
 Use `Query.persist({ key, schema, timeToLive? })` to save every settled
-success into a `KeyValueStore` (from `effect/unstable/persistence`) and seed
+success into a `KeyValueStore` (from `effect/persistence`) and seed
 the state from the stored copy on construction while the initial load
 revalidates. Best-effort: a stored entry that fails to decode or outlives
 `timeToLive` is a miss, storage errors are logged and swallowed, failures are

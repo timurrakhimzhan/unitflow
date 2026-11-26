@@ -1,6 +1,6 @@
 {
   "name": "@unitflow/react",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "type": "module",
   "description": "React bindings for Unitflow.",
   "license": "MIT",
@@ -37,13 +37,13 @@
     "@unitflow/core": "workspace:^"
   },
   "peerDependencies": {
-    "effect": ">=4.0.0-rc.115 <5.0.0",
+    "effect": ">=4.1.6 <5.0.0",
     "react": ">=18"
   },
   "devDependencies": {
-    "@effect/vitest": "4.0.0-rc.115",
+    "@effect/vitest": "4.1.6",
     "@types/react": "*",
-    "effect": "4.0.0-rc.115",
+    "effect": "4.1.6",
     "react": "*",
     "vitest": "5.0.1"
   }

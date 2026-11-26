@@ -3,10 +3,10 @@ import * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 import * as Schema from "effect/Schema";
-import * as McpProtocol from "effect/unstable/ai/McpProtocol";
-import * as McpServer from "effect/unstable/ai/McpServer";
-import * as Tool from "effect/unstable/ai/Tool";
-import * as Toolkit from "effect/unstable/ai/Toolkit";
+import * as McpProtocol from "effect/ai/McpProtocol";
+import * as McpServer from "effect/ai/McpServer";
+import * as Tool from "effect/ai/Tool";
+import * as Toolkit from "effect/ai/Toolkit";
 import { WebSocketServer, type WebSocket as WsSocket } from "ws";
 import { DEFAULT_PORT, type BridgeMessage, type HubMessage } from "./protocol.js";
 

@@ -9,7 +9,7 @@ import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as Stream from "effect/Stream";
 import * as TestClock from "effect/testing/TestClock";
-import * as AsyncResult from "effect/unstable/reactivity/AsyncResult";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { Event, InstanceScope, Model, Registry, Store } from "../src/index.js";
 import * as Mutation from "../src/mutation.js";
 import * as Query from "../src/query.js";

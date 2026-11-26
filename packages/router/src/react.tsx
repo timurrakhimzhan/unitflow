@@ -1,3 +1,4 @@
+import type * as Context from "effect/Context";
 import * as React from "react";
 import { isSelfLeasedView, type Model, View as UnitView } from "@unitflow/react";
 import * as Router from "./router.js";
@@ -169,17 +170,48 @@ type UnitsProp<Units> = [Units] extends [void]
   ? { readonly units?: undefined }
   : { readonly units: Units };
 
+/** The model a routes-map entry is bound to: a `View.make` result's own, or — for a `{ view, routes }`
+ * node — its view's and every nested entry's. A plain component names none. */
+type ViewModelOf<Entry> = Entry extends { readonly model: infer Bound extends Model.AnyService }
+  ? Bound
+  : Entry extends { readonly view: infer Own; readonly routes?: infer Nested }
+    ? ViewModelOf<Own> | ViewModelsOf<Nested>
+    : never;
+
+/** Every model a routes map names, at any depth. */
+type ViewModelsOf<Routes> = Routes extends object
+  ? { [Id in keyof Routes]-?: ViewModelOf<Routes[Id]> }[keyof Routes]
+  : never;
+
+/** The services a views map needs from the runtime: each model it names, whether the pages model leases
+ * it at boot (a singleton page) or the view leases it when its route matches (a self-leasing one).
+ *
+ * Known only for the map as it was WRITTEN. A call that spells `RouterView.make`'s type arguments out
+ * (to type `units`) leaves `Views` at its default — every map there could be — and that names no model
+ * in particular: such a view asks for nothing, as every router view did before this type existed. */
+export type RouterViewServices<M extends Router.AnyRouter, Units, Views> = [
+  RouterViews<M, Units>,
+] extends [Views]
+  ? never
+  : Views extends { readonly routes: infer Routes }
+    ? Context.Service.Identifier<ViewModelsOf<Routes>>
+    : never;
+
 /** What `RouterView.make` returns: the outlet component, carrying the
  * pages model it should be rooted with (`rootModel={AppView.model}`). */
-export type RouterViewComponent<M extends Router.AnyRouter, Units> = React.FC<
-  { readonly unit: Model.UnitPorts } & UnitsProp<Units>
-> & {
+export type RouterViewComponent<
+  M extends Router.AnyRouter,
+  Units,
+  Views = RouterViews<M, Units>,
+> = React.FC<{ readonly unit: Model.UnitPorts } & UnitsProp<Units>> & {
   /** The root model for this view tree: owns the router and every page
-   * model stitched into the views map. */
+   * model stitched into the views map. Its layer requires every model the
+   * map names, so a runtime that forgot one does not compile. */
   readonly model: Router.PagesModel<
     Router.RouterIdOf<M>,
     Router.RouterGroupOf<M>,
-    Router.PageMap<Router.RouterGroupOf<M>>
+    Router.PageMap<Router.RouterGroupOf<M>>,
+    RouterViewServices<M, Units, Views>
   >;
 };
 
@@ -216,7 +248,7 @@ const makeRouterView = <
 >(
   router: M,
   views: Views,
-): RouterViewComponent<M, Units> => {
+): RouterViewComponent<M, Units, Views> => {
   // Stitch: pull the models out of the views map and let the router build
   // its pages model around them. Every entry's model type was already
   // checked against its route id by `RouteNode`/`RouteById` in the `views`

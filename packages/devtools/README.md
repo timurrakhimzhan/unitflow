@@ -81,6 +81,6 @@ server and `url` on the app side.
 `Debug.attach()` (from `@unitflow/core`) installs an inspector on the
 registry — when detached, the hot paths pay a single property check. The
 bridge streams its ring buffer to the `unitflow-mcp` process over a local
-WebSocket; the MCP side is built on `effect/unstable/ai/McpServer`. Causality
+WebSocket; the MCP side is built on `effect/ai/McpServer`. Causality
 comes from the synchronous dispatch windows of the core, so chains are exact
 for synchronous cascades; work after an async suspension records no cause.

@@ -2,7 +2,7 @@ import { type Category, type Product } from "./catalog";
 import { ProductSearchModel } from "./model";
 import { View } from "@unitflow/react";
 import * as Option from "effect/Option";
-import * as AsyncResult from "effect/unstable/reactivity/AsyncResult";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useState } from "react";
 
 const categories: ReadonlyArray<Category> = ["all", "hardware", "software", "services"];

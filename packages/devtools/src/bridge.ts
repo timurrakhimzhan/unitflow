@@ -1,5 +1,6 @@
 import type { Debug } from "@unitflow/core";
 import { DEFAULT_PORT, type BridgeMessage, type HubMessage } from "./protocol.js";
+import { toSerializable } from "./serializable.js";
 
 export interface BridgeOptions {
   /** The MCP hub address; defaults to `ws://localhost:4477`. */
@@ -27,28 +28,8 @@ export const connect = (inspector: Debug.Inspector, options?: BridgeOptions): ((
   let flushTimer: ReturnType<typeof setInterval> | undefined;
   let reconnectTimer: ReturnType<typeof setTimeout> | undefined;
 
-  // Store values and payloads are arbitrary app objects: functions, bigints
-  // and cycles must degrade to placeholders instead of killing the batch.
-  // Cycle detection tracks the CURRENT PATH only — the same object shared by
-  // two branches (a store value appearing in a combined snapshot too) is not
-  // a cycle and serializes in full everywhere.
-  const toSerializable = (value: unknown, path: WeakSet<object>): unknown => {
-    if (typeof value === "function") return "[function]";
-    if (typeof value === "bigint") return String(value);
-    if (typeof value !== "object" || value === null) return value;
-    if (path.has(value)) return "[circular]";
-    path.add(value);
-    const result = Array.isArray(value)
-      ? value.map((item) => toSerializable(item, path))
-      : Object.fromEntries(
-          Object.entries(value).map(([key, item]) => [key, toSerializable(item, path)]),
-        );
-    path.delete(value);
-    return result;
-  };
-
   const safeStringify = (message: BridgeMessage): string =>
-    JSON.stringify(toSerializable(message, new WeakSet()));
+    JSON.stringify(toSerializable(message));
 
   const send = (message: BridgeMessage): void => {
     if (socket !== undefined && socket.readyState === WebSocket.OPEN) {

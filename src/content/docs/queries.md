@@ -159,7 +159,7 @@ point of it, and the reason it is not the default thing to render.
 Views receive `AsyncResult` as data.
 
 ```tsx
-import * as AsyncResult from "effect/unstable/reactivity/AsyncResult";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 
 return (
   <section>
@@ -314,7 +314,7 @@ const products = yield* Query.make({
 
 The requirements gain `KeyValueStore`. For `localStorage`, provide
 `KeyValueStore.layerStorage(() => localStorage)` from
-`effect/unstable/persistence/KeyValueStore`. In tests, use
+`effect/persistence/KeyValueStore`. In tests, use
 `KeyValueStore.layerMemory`.
 
 Persistence is best-effort and never affects the query itself:

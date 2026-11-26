@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@unitflow/react": "workspace:*",
-    "effect": "4.0.0-rc.115",
+    "effect": "4.1.6",
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "@unitflow/devtools": "workspace:*"

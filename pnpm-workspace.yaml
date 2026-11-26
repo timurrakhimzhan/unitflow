@@ -5,8 +5,10 @@ allowBuilds:
   esbuild: true
   msgpackr-extract: true
 overrides:
-  effect: 4.0.0-rc.115
-  '@effect/vitest': 4.0.0-rc.115
+  effect: 4.1.6
+  '@effect/vitest': 4.1.6
   vitest: 5.0.1
 minimumReleaseAgeExclude:
   - '@astrojs/starlight@0.41.3'
+  - '@effect/vitest@4.1.6'
+  - effect@4.1.6

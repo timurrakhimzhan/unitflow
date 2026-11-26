@@ -11,21 +11,21 @@ For React apps, install the React package with its peers:
   <TabItem label="pnpm">
 
 ```sh
-pnpm add @unitflow/react @unitflow/core effect@4.0.0-rc.115 react
+pnpm add @unitflow/react @unitflow/core effect@4.1.6 react
 ```
 
   </TabItem>
   <TabItem label="npm">
 
 ```sh
-npm install @unitflow/react @unitflow/core effect@4.0.0-rc.115 react
+npm install @unitflow/react @unitflow/core effect@4.1.6 react
 ```
 
   </TabItem>
   <TabItem label="yarn">
 
 ```sh
-yarn add @unitflow/react @unitflow/core effect@4.0.0-rc.115 react
+yarn add @unitflow/react @unitflow/core effect@4.1.6 react
 ```
 
   </TabItem>
@@ -34,7 +34,7 @@ yarn add @unitflow/react @unitflow/core effect@4.0.0-rc.115 react
 For non-React runtimes, install the core package:
 
 ```sh
-pnpm add @unitflow/core effect@4.0.0-rc.115
+pnpm add @unitflow/core effect@4.1.6
 ```
 
 Packages:
@@ -42,9 +42,10 @@ Packages:
 - [`@unitflow/core`](https://www.npmjs.com/package/@unitflow/core)
 - [`@unitflow/react`](https://www.npmjs.com/package/@unitflow/react)
 
-`effect` is a peer dependency with the range `>=4.0.0-rc.115 <5.0.0`, so any
-`4.0.0-rc.*` build from rc.115 onwards (and stable 4.x once it ships) satisfies
-it. Install exactly one `effect` in your project: a second copy means a second
+`effect` is a peer dependency with the range `>=4.1.6 <5.0.0`: Effect 4 moved
+its `effect/unstable/*` modules to top-level paths, and these packages import
+the new ones. A project still on a `4.0.0-rc.*` build stays on core 0.9, react
+0.7, router 0.8 and devtools 0.3. Install exactly one `effect` in your project: a second copy means a second
 Effect runtime, and models silently stop making progress.
 
 Continue with [Overview](./overview.mdx) for the core ideas, or jump straight

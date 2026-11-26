@@ -63,7 +63,7 @@ combined sources inherit cascaded names.
 The bridge streams the inspector's ring buffer to the `unitflow-mcp` process
 over a local WebSocket (`ws://localhost:4477`, override with
 `UNITFLOW_MCP_PORT` and the `url` option). The MCP side is built on
-`effect/unstable/ai/McpServer`.
+`effect/ai/McpServer`.
 
 Causality comes from the synchronous dispatch windows of the core: chains are
 exact for synchronous cascades, while work after an asynchronous suspension

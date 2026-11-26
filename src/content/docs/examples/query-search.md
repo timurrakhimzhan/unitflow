@@ -91,7 +91,7 @@ export class ProductSearchModel extends Model.Service<ProductSearchModel>()(
 ## View
 
 ```tsx
-import * as AsyncResult from "effect/unstable/reactivity/AsyncResult";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { View } from "@unitflow/react";
 import { type Category, type Product } from "./catalog";
 import { ProductSearchModel } from "./model";

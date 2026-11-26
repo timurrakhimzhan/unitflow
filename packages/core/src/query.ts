@@ -5,8 +5,8 @@ import * as Fiber from "effect/Fiber";
 import * as Option from "effect/Option";
 import type * as Schedule from "effect/Schedule";
 import * as Stream from "effect/Stream";
-import type * as KeyValueStore from "effect/unstable/persistence/KeyValueStore";
-import * as AsyncResult from "effect/unstable/reactivity/AsyncResult";
+import type * as KeyValueStore from "effect/persistence/KeyValueStore";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import * as Event from "./event.js";
 import { makeSlot, type PersistOptions } from "./persistence.js";
 import { InstanceScope, Registry } from "./registry.js";
@@ -377,10 +377,12 @@ export function make<Deps extends Record<string, Store.Output<any>>, A, E, R>(
 ): Effect.Effect<Query<A, E, Deps>, never, R | Registry | InstanceScope>;
 export function make(
   requestOrOptions:
-    | Effect.Effect<any, any, any>
+    | Effect.Effect<unknown, unknown, unknown>
     | MakeOptions<Record<string, Store.Output<any>>, any, any, any>,
 ): Effect.Effect<any, never, any> {
   return Effect.map(
+    // `isEffect` narrows to `Effect<unknown, unknown, unknown>`, so the request is declared as that: an
+    // `Effect<any, any, any>` would stay in the union's other branch.
     Effect.isEffect(requestOrOptions)
       ? base({}, () => requestOrOptions)
       : base(requestOrOptions.stores ?? {}, requestOrOptions.handler),

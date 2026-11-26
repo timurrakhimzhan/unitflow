@@ -1,6 +1,6 @@
 import * as React from "react";
 import * as Option from "effect/Option";
-import * as AsyncResult from "effect/unstable/reactivity/AsyncResult";
+import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { View } from "@unitflow/react";
 import { type LanguageFilter } from "./directory";
 import { ContributorsModel, RepoTableModel } from "./model";

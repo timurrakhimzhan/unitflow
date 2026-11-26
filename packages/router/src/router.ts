@@ -920,13 +920,17 @@ export interface PagesModel<
   Id extends string = string,
   Group extends AnyRouteGroup = AnyRouteGroup,
   Pages extends PageMap<Group> = PageMap<Group>,
+  /** The models the runtime must provide for this tree. From a page map they are the mapped pages; a
+   * router view names them itself (its self-leasing views are the runtime's to provide too, though the
+   * pages model never builds them). */
+  Leased = PageServicesOfMap<Pages>,
 > extends Model.ServiceClass<
-    PagesModel<Id, Group, Pages>,
+    PagesModel<Id, Group, Pages, Leased>,
     `${Id}/pages`,
     void,
     PagesShape<Pages>,
     never,
-    RouterModel<Id, Group> | PageServicesOfMap<Pages> | Registry
+    RouterModel<Id, Group> | Leased | Registry
   > {
   /** The router value this pages model was created from — RouterView binds
    * its inner view through it. Typed opaquely (the precise type would close
@@ -934,7 +938,7 @@ export interface PagesModel<
   readonly router: Model.AnyService;
 }
 
-export type AnyPagesModel = PagesModel<any, any, any>;
+export type AnyPagesModel = PagesModel<any, any, any, any>;
 
 /** The keyed model behind `router.routes`: one unit per route id, derived
  * from the router's `outputs.matches`. */

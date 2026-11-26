@@ -7,6 +7,7 @@ import * as Option from "effect/Option";
 import * as React from "react";
 import * as Schema from "effect/Schema";
 import { Event, Model, Registry, Query, Store } from "@unitflow/core";
+import * as UnitflowRuntime from "@unitflow/core/runtime";
 import { View } from "@unitflow/react";
 import { Route, Router } from "../src/index.js";
 import { makePages } from "../src/router.js";
@@ -911,6 +912,60 @@ describe("@unitflow/router", () => {
     assert.isDefined(link);
     assert.isDefined(nav);
     assert.isDefined(match);
+  });
+
+  it.effect("a router view leases only its singleton pages and asks the runtime for every model it names", () => {
+    const ListRoute = Route.make("list", { path: "/" });
+    const ItemRoute = Route.make("item", { path: "/items" });
+    const { model, layer } = Router.make(
+      `/test/router/view-models/${++nextRouter}`,
+      Route.group(ListRoute, ItemRoute),
+    );
+
+    class ListPage extends Model.Service<ListPage>()("/test/router/view-models/ListPage")({
+      make: () => Effect.succeed({ inputs: {}, outputs: {}, ui: { title: Store.make("list") } }),
+    }) {}
+    class ItemPage extends Model.Service<ItemPage>()("/test/router/view-models/ItemPage")<
+      Route.Output<typeof ItemRoute>
+    >()({
+      make: () => Effect.succeed({ inputs: {}, outputs: {}, ui: { title: Store.make("item") } }),
+    }) {}
+
+    const App = RouterReact.RouterView.make(model, {
+      routes: {
+        list: View.make(ListPage, () => null),
+        // leases itself when the route matches, keyed by the match: the pages model must not build it
+        item: View.make(ItemPage, () => null, {}),
+      },
+    });
+
+    const env = layer.pipe(Layer.provideMerge(testEnv()));
+    if (false) {
+      // Both models are the runtime's to provide, and the compiler says so: a layer without them leaves
+      // them in the requirements, which `UnitflowRuntime.make` does not accept.
+      // @ts-expect-error ListPage and ItemPage are not provided
+      UnitflowRuntime.make(App.model.layer.pipe(Layer.provideMerge(env)));
+      // @ts-expect-error ItemPage, which leases itself, is not provided
+      UnitflowRuntime.make(App.model.layer.pipe(Layer.provideMerge(ListPage.layer), Layer.provideMerge(env)));
+      UnitflowRuntime.make(
+        App.model.layer.pipe(
+          Layer.provideMerge(Layer.mergeAll(ListPage.layer, ItemPage.layer)),
+          Layer.provideMerge(env),
+        ),
+      );
+    }
+
+    return Effect.gen(function* () {
+      const pages = yield* Model.get(App.model);
+      assert.deepStrictEqual(Object.keys(pages.ui).sort(), ["list", "router"]);
+    }).pipe(
+      Effect.provide(
+        App.model.layer.pipe(
+          Layer.provideMerge(Layer.mergeAll(ListPage.layer, ItemPage.layer)),
+          Layer.provideMerge(env),
+        ),
+      ),
+    );
   });
 
   it("a self-leasing View.make entry accepts a model keyed by exactly its route's Output, rejects everything else (type-level)", () => {
